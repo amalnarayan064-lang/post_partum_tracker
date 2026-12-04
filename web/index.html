@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloomCare — Evidence-Based Postpartum Recovery &amp; Support</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- AUTH VIEW (LOGIN & SIGNUP) -->
+  <div id="auth-view" class="auth-shell">
+    <aside class="auth-showcase">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" fill="#2F5D50" />
+            <path d="M18 9c3.5 4.2 5.5 7.6 5.5 10.6a5.5 5.5 0 1 1-11 0C12.5 16.6 14.5 13.2 18 9Z" fill="#E8F0EC" />
+            <circle cx="18" cy="20" r="2.4" fill="#C86D51" />
+          </svg>
+        </span>
+        <div>
+          <strong>BloomCare</strong>
+          <span>Fourth Trimester &amp; Beyond</span>
+        </div>
+      </div>
+
+      <h1>Postpartum care shouldn't end at 6 weeks.</h1>
+      <p class="showcase-lead">
+        Built around peer-reviewed maternal health research from <em>The Lancet Global Health</em>, ACOG, and the WHO to guide mothers and partners through physical healing, mental wellness, sleep protection, and urgent warning signs.
+      </p>
+
+      <div class="research-pillars">
+        <div class="pillar-item">
+          <span class="pillar-badge">10-Item EPDS</span>
+          <div>
+            <strong>Mental Health Screening</strong>
+            <p>Validated Edinburgh Postnatal Depression Scale with anxiety subscale &amp; immediate safety support.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-badge">ACOG / AIM</span>
+          <div>
+            <strong>Urgent Warning Triage</strong>
+            <p>Track blood pressure, lochia, incisions, and red-flag symptoms with clear action thresholds.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-badge">Lancet 2023</span>
+          <div>
+            <strong>Silent Morbidity Recovery</strong>
+            <p>Evidence-based guides for pelvic floor, diastasis recti, sleep fragmentation, mastitis &amp; thyroiditis.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-badge">Partner Care</span>
+          <div>
+            <strong>Support Circle Planner</strong>
+            <p>Delegate protected 4-hour sleep blocks, lifting limits, and clinical advocacy to your support team.</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="auth-urgent-btn" class="ghost-warning-btn">
+        Need urgent postpartum warning-sign info right now? View Guide
+      </button>
+    </aside>
+
+    <main class="auth-card-wrap">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Authentication">
+          <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">Log In</button>
+          <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">Sign Up</button>
+        </div>
+
+        <div id="auth-alert" class="inline-alert hidden" role="alert"></div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="auth-form" novalidate>
+          <h2>Welcome back</h2>
+          <p class="form-subtitle">Sign in to continue your recovery check-ins and care timeline.</p>
+
+          <label class="field">
+            <span>Email address</span>
+            <input type="email" id="login-email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <div class="password-wrap">
+              <input type="password" id="login-password" autocomplete="current-password" placeholder="Enter your password" required />
+              <button type="button" class="toggle-pw" data-target="login-password" aria-label="Show password">Show</button>
+            </div>
+          </label>
+
+          <button type="submit" class="btn-primary full-width">Log In to BloomCare</button>
+
+          <div class="auth-divider"><span>or explore immediately</span></div>
+
+          <button type="button" id="demo-login-btn" class="btn-secondary full-width">
+            Try Demo Account (Maya Lin — Day 18 Postpartum)
+          </button>
+
+          <p class="auth-switch-note">
+            New to BloomCare? <button type="button" class="link-btn" data-switch-auth="signup">Create an account</button>
+          </p>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signup-form" class="auth-form hidden" novalidate>
+          <h2>Create your recovery space</h2>
+          <p class="form-subtitle">Personalized for your delivery type, stage, and support circle.</p>
+
+          <label class="field">
+            <span>Full name</span>
+            <input type="text" id="signup-name" autocomplete="name" placeholder="e.g., Priya Nair" required />
+          </label>
+
+          <label class="field">
+            <span>Email address</span>
+            <input type="email" id="signup-email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Password</span>
+              <div class="password-wrap">
+                <input type="password" id="signup-password" autocomplete="new-password" placeholder="Min 8 chars, letter + number" required />
+                <button type="button" class="toggle-pw" data-target="signup-password" aria-label="Show password">Show</button>
+              </div>
+            </label>
+            <label class="field">
+              <span>Confirm password</span>
+              <input type="password" id="signup-confirm" autocomplete="new-password" placeholder="Re-enter password" required />
+            </label>
+          </div>
+          <div id="pw-strength" class="pw-strength">Password strength: enter 8+ characters with a letter and number</div>
+
+          <details class="optional-profile" open>
+            <summary>Personalize your postpartum timeline (optional)</summary>
+            <div class="grid-2">
+              <label class="field">
+                <span>Delivery date</span>
+                <input type="date" id="signup-delivery-date" />
+              </label>
+              <label class="field">
+                <span>Delivery type</span>
+                <select id="signup-delivery-type">
+                  <option value="vaginal">Vaginal birth</option>
+                  <option value="vaginal_tear">Vaginal w/ tear or episiotomy</option>
+                  <option value="cesarean">Cesarean (C-section)</option>
+                  <option value="expecting">Preparing / Expecting</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Feeding approach</span>
+                <select id="signup-feeding">
+                  <option value="breastfeeding">Breastfeeding / Chestfeeding</option>
+                  <option value="pumping">Exclusive Pumping</option>
+                  <option value="combo">Combination Feeding</option>
+                  <option value="formula">Formula Feeding</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Partner / Support name</span>
+                <input type="text" id="signup-partner" placeholder="e.g., Alex or Mom" />
+              </label>
+            </div>
+          </details>
+
+          <button type="submit" class="btn-primary full-width">Create Account &amp; Start</button>
+
+          <p class="auth-switch-note">
+            Already have an account? <button type="button" class="link-btn" data-switch-auth="login">Log in</button>
+          </p>
+        </form>
+
+        <p class="medical-disclaimer">
+          Educational &amp; self-tracking tool grounded in published clinical guidelines. Not a substitute for urgent or diagnostic medical care.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- AUTHENTICATED APPLICATION SHELL -->
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-lockup compact">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="16" fill="#2F5D50" />
+              <path d="M18 9c3.5 4.2 5.5 7.6 5.5 10.6a5.5 5.5 0 1 1-11 0C12.5 16.6 14.5 13.2 18 9Z" fill="#E8F0EC" />
+              <circle cx="18" cy="20" r="2.4" fill="#C86D51" />
+            </svg>
+          </span>
+          <div>
+            <strong>BloomCare</strong>
+            <span>Postpartum Companion</span>
+          </div>
+        </div>
+
+        <nav class="side-nav" aria-label="Main navigation">
+          <button type="button" class="nav-item active" data-tab="overview">Overview &amp; Timeline</button>
+          <button type="button" class="nav-item" data-tab="checkin">Daily Holistic Check-In</button>
+          <button type="button" class="nav-item" data-tab="epds">Mental Health (EPDS)</button>
+          <button type="button" class="nav-item" data-tab="triage">Red-Flag Triage</button>
+          <button type="button" class="nav-item" data-tab="playbooks">Recovery Playbooks</button>
+          <button type="button" class="nav-item" data-tab="partner">Partner &amp; Support</button>
+          <button type="button" class="nav-item" data-tab="research">Research &amp; Visit Prep</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="crisis-mini">
+          <strong>24/7 Perinatal Help</strong>
+          <span>Crisis Lifeline: <b>988</b></span>
+          <span>PSI Helpline: <b>1-800-944-4773</b></span>
+          <span>Maternal Hotline: <b>1-833-852-6262</b></span>
+        </div>
+        <div class="user-box">
+          <div>
+            <strong id="sidebar-user-name">User</strong>
+            <span id="sidebar-user-email">email</span>
+          </div>
+          <button type="button" id="logout-btn" class="btn-outline-sm">Log Out</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu">Menu</button>
+          <div>
+            <div class="phase-pill" id="header-phase-pill">Fourth Trimester</div>
+            <h1 id="header-greeting">Your Recovery Space</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn-urgent-pill" data-jump-tab="triage">Urgent Warning Signs</button>
+          <button type="button" id="edit-profile-btn" class="btn-outline-sm">Edit Profile</button>
+        </div>
+      </header>
+
+      <div id="global-toast" class="toast hidden" role="status"></div>
+
+      <main class="content-wrap">
+        <!-- 1. OVERVIEW TAB -->
+        <section id="tab-overview" class="tab-panel active">
+          <div id="overview-alerts" class="alerts-stack"></div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Postpartum Day</span>
+              <strong class="kpi-value" id="kpi-day">--</strong>
+              <span class="kpi-sub" id="kpi-phase">Set delivery date in Profile</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Latest EPDS Screen</span>
+              <strong class="kpi-value" id="kpi-epds">--</strong>
+              <span class="kpi-sub" id="kpi-epds-sub">Take 10-item validated screen</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Longest Sleep Stretch</span>
+              <strong class="kpi-value" id="kpi-sleep">--</strong>
+              <span class="kpi-sub" id="kpi-sleep-sub">Goal: &ge; 4.0h unbroken block</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Latest Blood Pressure</span>
+              <strong class="kpi-value" id="kpi-bp">--</strong>
+              <span class="kpi-sub" id="kpi-bp-sub">Alert if &ge; 140/90 mmHg</span>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Recovery Trajectory</h2>
+                  <p class="card-sub">Mood (1-10), Fatigue (1-10), and Longest Sleep Stretch (hrs) across recent check-ins</p>
+                </div>
+                <button type="button" class="btn-outline-sm" data-jump-tab="checkin">+ Log Today</button>
+              </div>
+              <div id="trend-chart-wrap" class="chart-wrap"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>WHO &amp; ACOG Care Timeline</h2>
+                  <p class="card-sub" id="timeline-focus-tip">Continuous care beyond the 6-week checkup</p>
+                </div>
+              </div>
+              <div id="milestone-list" class="milestone-list"></div>
+            </section>
+          </div>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>What Research Says to Watch Right Now</h2>
+                <p class="card-sub">Major postpartum domains identified in clinical literature and quick pathways to manage them</p>
+              </div>
+            </div>
+            <div class="quick-cards-grid">
+              <div class="mini-guide">
+                <strong>Mood &amp; Intrusive Thoughts</strong>
+                <p>10-20% experience PPD/anxiety. Differentiate 2-week baby blues from persistent symptoms with EPDS.</p>
+                <button type="button" class="link-btn" data-jump-tab="epds">Open EPDS Screener &rarr;</button>
+              </div>
+              <div class="mini-guide">
+                <strong>Pelvic Floor &amp; Core (Lancet 2023)</strong>
+                <p>35% report dyspareunia &amp; 8-31% urinary leakage past 6 weeks. Treatable with pelvic floor PT.</p>
+                <button type="button" class="link-btn" data-jump-tab="playbooks">Open Recovery Playbook &rarr;</button>
+              </div>
+              <div class="mini-guide">
+                <strong>Sleep &amp; Thyroid Fatigue</strong>
+                <p>Fragmented sleep &lt;3.5h drives exhaustion; persistent palpitations or chills may signal postpartum thyroiditis.</p>
+                <button type="button" class="link-btn" data-jump-tab="playbooks">See Sleep &amp; Thyroid Guide &rarr;</button>
+              </div>
+              <div class="mini-guide">
+                <strong>Partner &amp; Support Load</strong>
+                <p>Practical partner support lowers PPD risk and protects C-section incisions &amp; diastasis recti.</p>
+                <button type="button" class="link-btn" data-jump-tab="partner">Plan Support Shifts &rarr;</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- 2. DAILY HOLISTIC CHECK-IN TAB -->
+        <section id="tab-checkin" class="tab-panel">
+          <div class="two-col-layout">
+            <section class="card">
+              <h2>Daily Holistic Check-In</h2>
+              <p class="card-sub">Tracks physical healing, sleep architecture, blood pressure, lochia, pelvic floor, and warning signs together.</p>
+
+              <form id="checkin-form" class="stacked-form">
+                <div class="grid-2">
+                  <label class="field">
+                    <span>Date</span>
+                    <input type="date" id="chk-date" required />
+                  </label>
+                  <label class="field">
+                    <span>Lochia / Bleeding Stage</span>
+                    <select id="chk-lochia">
+                      <option value="rubra">Rubra (dark/bright red, days 1-4)</option>
+                      <option value="serosa">Serosa (pink/brown, days 4-14)</option>
+                      <option value="alba">Alba (yellowish/white, weeks 2-6)</option>
+                      <option value="none">Stopped / Resolved</option>
+                      <option value="foul_or_sudden_red">Sudden return to heavy red or foul odor</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="sliders-grid">
+                  <label class="range-field">
+                    <span>Mood (1 low &ndash; 10 steady): <b id="val-mood">6</b></span>
+                    <input type="range" id="chk-mood" min="1" max="10" value="6" />
+                  </label>
+                  <label class="range-field">
+                    <span>Anxiety / Worry (1 calm &ndash; 10 intense): <b id="val-anxiety">4</b></span>
+                    <input type="range" id="chk-anxiety" min="1" max="10" value="4" />
+                  </label>
+                  <label class="range-field">
+                    <span>Fatigue (1 rested &ndash; 10 exhausted): <b id="val-fatigue">5</b></span>
+                    <input type="range" id="chk-fatigue" min="1" max="10" value="5" />
+                  </label>
+                  <label class="range-field">
+                    <span>Physical Pain (0 none &ndash; 10 severe): <b id="val-pain">2</b></span>
+                    <input type="range" id="chk-pain" min="0" max="10" value="2" />
+                  </label>
+                </div>
+
+                <div class="grid-3">
+                  <label class="field">
+                    <span>Primary Pain Area</span>
+                    <select id="chk-pain-loc">
+                      <option value="none">None</option>
+                      <option value="perineal">Perineal / Tear</option>
+                      <option value="incision">C-Section Incision</option>
+                      <option value="low_back">Low Back</option>
+                      <option value="pelvic_girdle">Pelvic Girdle / Hips</option>
+                      <option value="breast">Breast / Nipple</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Total Sleep (hrs)</span>
+                    <input type="number" id="chk-sleep-total" min="0" max="24" step="0.5" value="5.5" />
+                  </label>
+                  <label class="field">
+                    <span>Longest Unbroken Stretch (hrs)</span>
+                    <input type="number" id="chk-sleep-stretch" min="0" max="24" step="0.5" value="3.5" />
+                  </label>
+                </div>
+
+                <div class="grid-3">
+                  <label class="field">
+                    <span>BP Systolic (optional)</span>
+                    <input type="number" id="chk-bp-sys" min="60" max="250" placeholder="e.g., 118" />
+                  </label>
+                  <label class="field">
+                    <span>BP Diastolic (optional)</span>
+                    <input type="number" id="chk-bp-dia" min="40" max="160" placeholder="e.g., 76" />
+                  </label>
+                  <label class="field">
+                    <span>Temp &deg;F (optional)</span>
+                    <input type="number" id="chk-temp" min="95" max="106" step="0.1" placeholder="e.g., 98.6" />
+                  </label>
+                </div>
+
+                <fieldset class="check-group">
+                  <legend>Medium &amp; Long-Term Symptoms (Pelvic Floor, Lactation, Thyroid)</legend>
+                  <label class="checkbox-pill"><input type="checkbox" id="chk-urinary" /> Urinary leakage (coughing, laughing, urgency)</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="chk-anal" /> Bowel / gas control difficulty</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="chk-pelvic-heavy" /> Pelvic heaviness / pressure</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="chk-dyspareunia" /> Pain with intimacy / pelvic tenderness</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="chk-mastitis" /> Red, hot, painful breast lump or wedge</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="chk-thyroid" /> Racing heart, heat/cold intolerance, sudden mood swings</label>
+                </fieldset>
+
+                <fieldset class="check-group urgent-group">
+                  <legend>Urgent Maternal Warning Signs (ACOG / AIM)</legend>
+                  <label class="checkbox-pill"><input type="checkbox" id="chk-bleeding" /> Soaking &gt;1 pad/hour or golf-ball clots</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="chk-headache" /> Severe headache or blurry vision / spots</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="chk-chest" /> Chest pain or sudden shortness of breath</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="chk-leg" /> One-sided calf/leg swelling, redness, or pain</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="chk-wound" /> Incision/perineal redness, warmth, or pus</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="chk-selfharm" /> Thoughts of self-harm or feeling detached from reality</label>
+                </fieldset>
+
+                <label class="field">
+                  <span>Notes for yourself or your provider</span>
+                  <textarea id="chk-notes" rows="2" placeholder="How did today feel? Any triggers, wins, or questions?"></textarea>
+                </label>
+
+                <button type="submit" class="btn-primary">Save Check-In &amp; Evaluate</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <h2>Recent Check-Ins</h2>
+              <p class="card-sub">Every check-in automatically screens for ACOG red flags &amp; sleep/pelvic floor support insights.</p>
+              <div id="checkin-history" class="history-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 3. EPDS MENTAL HEALTH SCREENER TAB -->
+        <section id="tab-epds" class="tab-panel">
+          <div class="two-col-layout">
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Edinburgh Postnatal Depression Scale (EPDS)</h2>
+                  <p class="card-sub">Validated 10-item perinatal screener (Cox et al., 1987). Reflect on how you felt in the <strong>past 7 days</strong>.</p>
+                </div>
+                <span class="progress-badge" id="epds-progress">0 / 10 answered</span>
+              </div>
+
+              <form id="epds-form" class="epds-form">
+                <div id="epds-questions"></div>
+                <label class="field">
+                  <span>Optional context notes</span>
+                  <textarea id="epds-notes" rows="2" placeholder="Sleep changes, feeding stress, or support shifts this week..."></textarea>
+                </label>
+                <button type="submit" class="btn-primary">Calculate EPDS Score &amp; Save</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <h2>Your EPDS Results &amp; History</h2>
+              <p class="card-sub">Cutoffs: &lt;10 low risk, 10&ndash;12 mild/moderate distress, &ge;13 probable PPD. Item 10 triggers immediate safety guidance.</p>
+              <div id="epds-latest-result"></div>
+              <h3 class="subhead">Past Screenings</h3>
+              <div id="epds-history-list" class="history-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 4. RED-FLAG TRIAGE TAB -->
+        <section id="tab-triage" class="tab-panel">
+          <div class="two-col-layout">
+            <section class="card">
+              <h2>Urgent Maternal Warning Signs Triage</h2>
+              <p class="card-sub">Based on ACOG, CDC, and AIM guidelines. Complications can occur days to months after birth. Check anything you are experiencing right now:</p>
+
+              <form id="triage-form" class="stacked-form">
+                <div class="grid-3">
+                  <label class="field">
+                    <span>BP Systolic</span>
+                    <input type="number" id="tri-sys" min="60" max="250" placeholder="e.g., 142" />
+                  </label>
+                  <label class="field">
+                    <span>BP Diastolic</span>
+                    <input type="number" id="tri-dia" min="40" max="160" placeholder="e.g., 92" />
+                  </label>
+                  <label class="field">
+                    <span>Temperature (&deg;F)</span>
+                    <input type="number" id="tri-temp" min="95" max="106" step="0.1" placeholder="e.g., 100.8" />
+                  </label>
+                </div>
+
+                <div class="check-group">
+                  <label class="checkbox-pill"><input type="checkbox" id="tri-chest" /> Chest pain, racing heartbeat, or difficulty breathing</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="tri-bleeding" /> Heavy bleeding (&gt;1 pad/hr) or golf-ball sized clots</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="tri-headache" /> Severe headache not relieved by rest/meds, or blurry vision/spots</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="tri-leg" /> Pain, swelling, warmth, or redness in one calf/leg</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="tri-wound" /> C-section or perineal wound spreading redness, warmth, or drainage</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="tri-lochia" /> Foul-smelling lochia or sudden return to bright red bleeding</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="tri-mastitis" /> Painful, hot, red breast area with fever or flu-like aches</label>
+                  <label class="checkbox-pill"><input type="checkbox" id="tri-selfharm" /> Thoughts of harming yourself/baby, hallucinations, or severe confusion</label>
+                </div>
+
+                <button type="submit" class="btn-primary">Run Clinical Triage Check</button>
+              </form>
+
+              <div id="triage-results" class="alerts-stack" style="margin-top: 1rem;"></div>
+            </section>
+
+            <section class="card">
+              <h2>Emergency &amp; Support Hotlines</h2>
+              <div class="hotline-stack">
+                <div class="hotline-card emergency">
+                  <strong>Medical Emergency</strong>
+                  <p>For chest pain, trouble breathing, BP &ge; 160/110, heavy hemorrhage, or severe headache/vision loss: <b>Call 911 (or local emergency)</b> or go to the nearest ER and say <em>"I recently gave birth."</em></p>
+                </div>
+                <div class="hotline-card">
+                  <strong>988 Suicide &amp; Crisis Lifeline</strong>
+                  <p>Free, confidential 24/7 support by call or text: <b>988</b> (US/Canada).</p>
+                </div>
+                <div class="hotline-card">
+                  <strong>Postpartum Support International (PSI)</strong>
+                  <p>Call or text <b>1-800-944-4773</b> (English &amp; Spanish) for perinatal mood, anxiety, and specialist directories.</p>
+                </div>
+                <div class="hotline-card">
+                  <strong>National Maternal Mental Health Hotline</strong>
+                  <p>Call or text <b>1-833-TLC-MAMA (1-833-852-6262)</b> — 24/7 confidential counselors.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 5. GUIDED RECOVERY PLAYBOOKS TAB -->
+        <section id="tab-playbooks" class="tab-panel">
+          <div class="playbook-header">
+            <div>
+              <h2>Evidence-Based Recovery Playbooks</h2>
+              <p class="card-sub">Actionable guidance for every major issue identified in postpartum clinical literature.</p>
+            </div>
+          </div>
+
+          <div class="playbook-grid">
+            <article class="card playbook-card">
+              <span class="tag-pill">Mental Health &amp; Nervous System</span>
+              <h3>Baby Blues vs. PPD, Anxiety &amp; Intrusive Thoughts</h3>
+              <p><strong>Baby Blues</strong> affect up to 80% of new parents (days 3&ndash;14) due to rapid estrogen/progesterone withdrawal and resolve on their own. Symptoms lasting &gt;2 weeks, worsening panic, or scary intrusive thoughts signal a treatable Perinatal Mood &amp; Anxiety Disorder (PMAD).</p>
+              <div class="breathing-box">
+                <div>
+                  <strong>Guided 4-7-8 Grounding Breath</strong>
+                  <p id="breath-status">Ready for a 1-minute nervous system reset</p>
+                </div>
+                <div class="breath-controls">
+                  <div class="breath-orb" id="breath-orb">Breathe</div>
+                  <button type="button" id="breath-toggle-btn" class="btn-secondary">Start Grounding Timer</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card playbook-card">
+              <span class="tag-pill">Sleep Architecture</span>
+              <h3>Protecting Slow-Wave Sleep &amp; Breaking Fatigue</h3>
+              <p>Postpartum fatigue affects 30&ndash;60%+ of mothers and amplifies depression risk. Research shows <strong>sleep fragmentation</strong> (waking every 90 minutes) impairs recovery more than total hours alone.</p>
+              <ul class="clean-list">
+                <li><strong>The 4-5 Hour Anchor Block:</strong> Have a partner or support person cover one feed/soothing block (e.g. 9 PM&ndash;2 AM) using pumped milk or formula if needed.</li>
+                <li><strong>Morning Daylight:</strong> 10 minutes of natural outdoor light helps recalibrate circadian rhythm even after broken nights.</li>
+                <li><strong>Screen for Hidden Causes:</strong> If exhaustion feels disproportionate, ask your clinician to check Ferritin/Iron, Vitamin D, and Thyroid (TSH).</li>
+              </ul>
+            </article>
+
+            <article class="card playbook-card">
+              <span class="tag-pill">Pelvic Floor &amp; Core (Lancet 2023)</span>
+              <h3>Pelvic Floor, Diastasis Recti &amp; C-Section Healing</h3>
+              <p><em>The Lancet Global Health</em> (2023) found 35% experience painful intimacy and 8&ndash;31% experience urinary leakage long after 6 weeks. Pain and leakage are common, <strong>not permanent</strong>.</p>
+              <ul class="clean-list">
+                <li><strong>Weeks 1&ndash;6 Safe Core:</strong> Practice gentle 360&deg; diaphragmatic breathing ("umbrella breath") and exhale-on-effort when lifting baby.</li>
+                <li><strong>Protect Healing Tissue:</strong> Avoid crunches, planks, and lifting anything heavier than your baby for the first 6 weeks (especially after C-section or DRA).</li>
+                <li><strong>Book Pelvic Floor PT:</strong> Ask your provider for a referral around Weeks 6&ndash;8 for urinary/anal leakage, pelvic heaviness, scar mobilization, or dyspareunia.</li>
+              </ul>
+            </article>
+
+            <article class="card playbook-card">
+              <span class="tag-pill">Lactation (ABM Protocol #36)</span>
+              <h3>Breastfeeding, Engorgement &amp; Updated Mastitis Care</h3>
+              <p>Nipple pain, engorgement, and mastitis are top drivers of unwanted early weaning and maternal distress. Updated Academy of Breastfeeding Medicine guidelines changed how inflammation is treated:</p>
+              <ul class="clean-list">
+                <li><strong>Ice + Anti-inflammatories:</strong> Use cold compresses between feeds and provider-approved ibuprofen/acetaminophen to reduce ductal swelling.</li>
+                <li><strong>Gentle, Physiological Feeding:</strong> Feed on demand without over-pumping ("power pumping" worsens engorgement/inflammation).</li>
+                <li><strong>Skip Deep Painful Massage:</strong> Avoid aggressive kneading of breast lumps, which damages tissue and worsens mastitis.</li>
+              </ul>
+            </article>
+
+            <article class="card playbook-card">
+              <span class="tag-pill">Endocrine &amp; Long-Term (Months 3&ndash;12)</span>
+              <h3>Postpartum Thyroiditis &amp; Delayed Symptoms</h3>
+              <p>Postpartum thyroiditis affects ~5&ndash;10% of women in the first year, often shifting from hyperthyroidism (racing heart, anxiety, heat intolerance at 1&ndash;4 months) to hypothyroidism (deep fatigue, low mood, coldness at 4&ndash;8 months).</p>
+              <ul class="clean-list">
+                <li>Because thyroid symptoms mimic PPD and sleep deprivation, blood work (<strong>TSH + Free T4</strong>) is essential if symptoms linger.</li>
+                <li>Return of painful sex (dyspareunia) in breastfeeding mothers is often linked to low-estrogen vaginal dryness—ask about safe water/silicone lubricants or local vaginal estrogen.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- 6. PARTNER & SUPPORT CIRCLE TAB -->
+        <section id="tab-partner" class="tab-panel">
+          <div class="two-col-layout">
+            <section class="card">
+              <h2>Partner &amp; Support Circle Delegation</h2>
+              <p class="card-sub">Research proves instrumental &amp; emotional partner support accelerates wound healing and significantly reduces PPD risk.</p>
+
+              <form id="task-form" class="task-add-row">
+                <input type="text" id="task-title" placeholder="Add support task (e.g., Cover 10pm-2am baby shift)" required />
+                <input type="text" id="task-owner" placeholder="Assigned to (e.g., Partner)" />
+                <select id="task-category">
+                  <option value="sleep">Sleep Protection</option>
+                  <option value="instrumental">Instrumental / Lifting</option>
+                  <option value="nutrition">Nutrition &amp; Hydration</option>
+                  <option value="medical">Medical Advocacy</option>
+                </select>
+                <button type="submit" class="btn-primary">Add</button>
+              </form>
+
+              <div id="task-list" class="task-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Partner Briefing Card</h2>
+                  <p class="card-sub">Shareable summary of what helps most right now and which red flags to watch for.</p>
+                </div>
+                <button type="button" id="copy-partner-btn" class="btn-outline-sm">Copy Briefing</button>
+              </div>
+              <pre id="partner-briefing" class="briefing-box"></pre>
+            </section>
+          </div>
+        </section>
+
+        <!-- 7. RESEARCH & VISIT PREP TAB -->
+        <section id="tab-research" class="tab-panel">
+          <div class="two-col-layout">
+            <section class="card">
+              <h2>Research Papers &amp; Clinical Guidelines</h2>
+              <p class="card-sub">Every feature in BloomCare maps directly to peer-reviewed postpartum literature:</p>
+              <div id="research-library" class="research-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Provider Visit Summary (3 / 6 / 12 Week)</h2>
+                  <p class="card-sub">Ready-to-print snapshot of your recovery data &amp; questions for your OB, midwife, or pelvic floor PT.</p>
+                </div>
+                <button type="button" id="print-report-btn" class="btn-primary">Print / Save PDF</button>
+              </div>
+              <div id="provider-report" class="provider-report"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- PROFILE EDIT MODAL -->
+  <div id="profile-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="profile-modal-title">Edit Postpartum Profile</h2>
+        <button type="button" id="close-profile-modal" class="btn-outline-sm">Close</button>
+      </div>
+      <form id="profile-form" class="stacked-form">
+        <div class="grid-2">
+          <label class="field">
+            <span>Delivery date</span>
+            <input type="date" id="prof-delivery-date" />
+          </label>
+          <label class="field">
+            <span>Delivery type</span>
+            <select id="prof-delivery-type">
+              <option value="vaginal">Vaginal birth</option>
+              <option value="vaginal_tear">Vaginal w/ tear or episiotomy</option>
+              <option value="cesarean">Cesarean (C-section)</option>
+              <option value="expecting">Preparing / Expecting</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Feeding approach</span>
+            <select id="prof-feeding">
+              <option value="breastfeeding">Breastfeeding / Chestfeeding</option>
+              <option value="pumping">Exclusive Pumping</option>
+              <option value="combo">Combination Feeding</option>
+              <option value="formula">Formula Feeding</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Baby's name (optional)</span>
+            <input type="text" id="prof-baby" placeholder="e.g., Leo" />
+          </label>
+          <label class="field">
+            <span>Partner / Support name</span>
+            <input type="text" id="prof-partner" placeholder="e.g., Arjun" />
+          </label>
+          <label class="field">
+            <span>Care provider / OB / Midwife</span>
+            <input type="text" id="prof-provider" placeholder="e.g., Dr. Vance" />
+          </label>
+        </div>
+        <button type="submit" class="btn-primary">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PUBLIC URGENT WARNING SIGN MODAL (FROM AUTH SCREEN) -->
+  <div id="urgent-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="urgent-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="urgent-modal-title">Urgent Maternal Warning Signs (ACOG / CDC)</h2>
+        <button type="button" id="close-urgent-modal" class="btn-outline-sm">Close</button>
+      </div>
+      <p class="card-sub">Seek emergency medical care immediately if you have any of these within 1 year of giving birth:</p>
+      <ul class="clean-list">
+        <li><strong>Headache that won't go away</strong> or gets worse, especially with blurry vision or spots</li>
+        <li><strong>Chest pain</strong>, fast heartbeat, or sudden trouble breathing</li>
+        <li><strong>Heavy bleeding</strong> soaking &gt;1 pad per hour or clots larger than a golf ball</li>
+        <li><strong>Fever &ge; 100.4&deg;F (38&deg;C)</strong>, foul-smelling discharge, or spreading wound redness</li>
+        <li><strong>Pain, swelling, or redness in one leg</strong> (possible blood clot / DVT)</li>
+        <li><strong>Thoughts of harming yourself or your baby</strong> — call/text <b>988</b> or PSI <b>1-800-944-4773</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
