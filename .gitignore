@@ -1,0 +1,14 @@
+# Local user data
+data/
+
+# Compiled Java files
+out/
+*.class
+
+# Environment secrets
+.env
+.env.local
+
+# Temporary files
+*.log
+.DS_Store
