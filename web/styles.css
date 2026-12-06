@@ -990,6 +990,7 @@ input:focus, select:focus, textarea:focus {
 .breath-orb {
   width: 70px;
   height: 70px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--sage);
   color: #fff;
