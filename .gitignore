@@ -1,14 +1,19 @@
-# Local user data
+# Local database records
 data/
 
 # Compiled Java files
 out/
 *.class
 
+# Cloudflare Wrangler / Node artifacts
+.wrangler/
+node_modules/
+
 # Environment secrets
 .env
-.env.local
+.env.*
 
-# Temporary files
+# Temporary & OS files
 *.log
 .DS_Store
+Thumbs.db
